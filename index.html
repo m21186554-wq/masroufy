@@ -1,19 +1,1678 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>مصروفي — متابعة ميزانية الطالب في مصر</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/masroufy/assets/index-DuhBqKFc.js"></script>
-    <link rel="stylesheet" crossorigin href="/masroufy/assets/index-z-iS-qC2.css">
-  </head>
-  <body class="bg-[#F6F7F9] text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-900">
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENG QUEST - تحدي الإنجليزي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --bg-card-hover: rgba(24, 33, 54, 0.92);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --violet: #8b5cf6;
+      --violet-glow: rgba(139, 92, 246, 0.35);
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --cyan: #06b6d4;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.08), transparent 40%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Welcome Screen */
+    #welcome-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .glass-login {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(16, 185, 129, 0.1);
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(139, 92, 246, 0.18));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #6ee7b7;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .logo-title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #34d399, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .logo-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(9, 13, 22, 0.8);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.25s;
+    }
+
+    .name-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .avatar-grid {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      background: rgba(30, 41, 59, 0.6);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .avatar-btn.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.2);
+      transform: scale(1.08);
+      box-shadow: 0 0 15px var(--emerald-glow);
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .level-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-secondary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .level-btn.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #10b981, #7c3aed);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+      transition: 0.25s;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.4);
+    }
+
+    /* Main App Layout */
+    #app-screen {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 14px 22px;
+      margin-bottom: 20px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 20px var(--emerald-glow);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(30, 41, 59, 0.5);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-tab.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .user-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-glass);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-streak { color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+    .stat-xp { color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+    .stat-lvl {
+      background: rgba(139, 92, 246, 0.15);
+      border-color: rgba(139, 92, 246, 0.4);
+      color: #c4b5fd;
+      cursor: pointer;
+    }
+
+    /* Progress Banner */
+    .progress-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 22px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .progress-info h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lock-badge {
+      font-size: 0.78rem;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 22px;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: var(--bg-card-hover);
+    }
+
+    .card-listening { grid-column: span 6; }
+    .card-shadowing { grid-column: span 6; }
+    .card-media { grid-column: span 6; }
+    .card-hellotalk { grid-column: span 6; }
+
+    @media (max-width: 900px) {
+      .card-listening, .card-shadowing, .card-media, .card-hellotalk {
+        grid-column: span 12;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .xp-tag {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .xp-tag.done {
+      background: #10b981;
+      color: #06281e;
+    }
+
+    .instructor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: #67e8f9;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .topic-box {
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .topic-box h4 {
+      font-size: 0.98rem;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+    }
+
+    .topic-box p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-violet {
+      background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.25);
+    }
+
+    .btn-amber {
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    /* 3 Rounds Pills */
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .round-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .round-btn.completed {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
+    /* Shadowing Timer */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .timer-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 4px solid var(--violet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #e9d5ff;
+      box-shadow: 0 0 20px var(--violet-glow);
+      flex-shrink: 0;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Mood Badge & Dual Buttons */
+    .mood-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .mood-romantic { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .mood-sad { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .mood-hype { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .dual-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* HelloTalk Input */
+    .ht-textarea {
+      width: 100%;
+      min-height: 76px;
+      background: rgba(9, 13, 22, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      color: #fff;
+      font-size: 0.92rem;
+      resize: none;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .ht-textarea:focus {
+      border-color: var(--violet);
+    }
+
+    /* Next Lesson Banner */
+    .next-lesson-box {
+      margin-top: 22px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Roadmap & Leaderboard & Notebook Views */
+    .section-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .lesson-node {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 16px;
+      transition: 0.2s;
+    }
+
+    .lesson-node.current {
+      border-color: var(--emerald);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+
+    .lesson-node.done {
+      border-color: rgba(16, 185, 129, 0.4);
+      opacity: 0.9;
+    }
+
+    .lesson-node.locked {
+      opacity: 0.5;
+    }
+
+    /* Leaderboard */
+    .lb-add-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .lb-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(9, 13, 22, 0.85);
+      color: #fff;
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lb-row.me {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    /* Notebook */
+    .phrase-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: WELCOME & LOGIN -->
+  <section id="welcome-screen">
+    <div class="glass-login">
+      <div class="brand-badge">🎮 تحدي الاستماع والمحادثة اليومي</div>
+      <h1 class="logo-title">ENG QUEST</h1>
+      <p class="logo-sub">نظام التقدم التسلسلي الذكي — درسك يفضل ثابت لحد ما تخلصه</p>
+
+      <div class="input-group">
+        <label>اسم اللاعب / المتسابق</label>
+        <input type="text" id="player-name-input" class="name-input" placeholder="ضع اسمك هنا..." />
+      </div>
+
+      <div class="input-group">
+        <label>اختر شخصيتك (Avatar)</label>
+        <div class="avatar-grid" id="avatar-selector">
+          <button type="button" class="avatar-btn active" data-avatar="🎧">🎧</button>
+          <button type="button" class="avatar-btn" data-avatar="🦁">🦁</button>
+          <button type="button" class="avatar-btn" data-avatar="🚀">🚀</button>
+          <button type="button" class="avatar-btn" data-avatar="⚡">⚡</button>
+          <button type="button" class="avatar-btn" data-avatar="🐺">🐺</button>
+          <button type="button" class="avatar-btn" data-avatar="👑">👑</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>اختر مستواك الحالي (CEFR)</label>
+        <div class="level-grid" id="level-selector">
+          <button type="button" class="level-btn active" data-level="A1">A1 مبتدئ</button>
+          <button type="button" class="level-btn" data-level="A2">A2 أساسي</button>
+          <button type="button" class="level-btn" data-level="B1">B1 متوسط</button>
+          <button type="button" class="level-btn" data-level="B2">B2 فوق المتوسط</button>
+          <button type="button" class="level-btn" data-level="C1">C1 متقدم</button>
+          <button type="button" class="level-btn" data-level="C2">C2 إتقان</button>
+        </div>
+      </div>
+
+      <button type="button" class="start-btn" id="start-quest-btn">ابدأ التحدي الآن 🎮</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: MAIN APP -->
+  <section id="app-screen" class="hidden">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand-mini">
+        <div class="brand-icon">🎧</div>
+        <div>
+          <div style="font-weight: 900; font-size: 1.1rem; color: #34d399;">ENG QUEST</div>
+          <div style="font-size: 0.8rem; color: var(--text-secondary);" id="header-player-info">مرحباً بك</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button type="button" class="nav-tab active" data-view="quests">📋 مهام الدرس الحالي</button>
+        <button type="button" class="nav-tab" data-view="roadmap">🗺️ خريطة الدروس</button>
+        <button type="button" class="nav-tab" data-view="leaderboard">🏆 لوحة الصدارة</button>
+        <button type="button" class="nav-tab" data-view="notebook">📓 دفتر HelloTalk</button>
+      </nav>
+
+      <div class="user-stats">
+        <div class="stat-pill stat-streak">🔥 <span id="stat-streak">0</span> يوم</div>
+        <div class="stat-pill stat-xp">⚡ <span id="stat-xp">0</span> XP</div>
+        <button type="button" class="stat-pill stat-lvl" id="switch-level-btn" title="اضغط لتغيير المستوى">المستوى: <span id="stat-level">A1</span> ⚙️</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DAILY QUESTS -->
+    <div id="view-quests">
+      <div class="progress-banner">
+        <div class="progress-info">
+          <h2>
+            <span id="lesson-heading">الدرس #1 — المستوى A1</span>
+            <span class="lock-badge">🔒 ثابت حتى إتمام المهام الـ 4</span>
+          </h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;" id="lesson-subtitle">
+            حتى لو غبت يوم أو انشغلت، درسك هيفضل مستنيك هنا بالترتيب.
+          </p>
+        </div>
+        <div class="progress-bar-wrap">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700;">
+            <span>تقدم الدرس الحالي</span>
+            <span id="tasks-counter">0 / 4 مهام</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tasks-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <!-- CARD 1: LISTENING -->
+        <div class="bento-card card-listening">
+          <div>
+            <div class="card-header">
+              <div class="card-title">🎧 المهمة 1: فيديو الاستماع</div>
+              <span class="xp-tag" id="badge-task1">+15 XP</span>
+            </div>
+            <div class="instructor-pill" id="listening-channel-tag">📺 قناة ثابتة: Listening Time (Conner)</div>
+            <div class="topic-box">
+              <h4 id="listening-title">عنوان الحلقة</h4>
+              <p>شاهد الحلقة 3 مرات: مرة بترجمة عربي، مرة إنجليزي، ومرة بدون ترجمة لاختبار أذنك.</p>
+            </div>
+            <a id="listening-link" href="#" target="_blank" rel="noopener" class="action-btn btn-emerald">
+              ▶️ افتح حلقة Listening Time على يوتيوب
+            </a>
+          </div>
+
+          <div>
+            <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 12px;">علّم على كل جولة تخلصها:</div>
+            <div class="rounds-grid">
+              <button type="button" class="round-btn" data-round="1">1️⃣ ترجمة عربي</button>
+              <button type="button" class="round-btn" data-round="2">2️⃣ ترجمة إنجليزي</button>
+              <button type="button" class="round-btn" data-round="3">3️⃣ بدون ترجمة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: SHADOWING -->
+        <div class="bento-card card-shadowing">
+          <div>
+            <div class="card-header">
+              <div class="card-title">🗣️ المهمة 2: التظليل الصوتي (Shadowing)</div>
+              <span class="xp-tag" id="badge-task2">+15 XP</span>
+            </div>
+            <div class="instructor-pill" id="shadowing-channel-tag">🎙️ مدرب ثابت: American Accent (English Shadowing)</div>
+            <div class="topic-box">
+              <h4 id="shadowing-title">تدريب النطق</h4>
+              <p>شغّل الفيديو وردد ورا المتحدث بصوت مسموع وبنفس نغمة الصوت.</p>
+            </div>
+            <a id="shadowing-link" href="#" target="_blank" rel="noopener" class="action-btn btn-violet">
+              ▶️ افتح فيديو Shadowing على يوتيوب
+            </a>
+          </div>
+
+          <div class="timer-row">
+            <div class="timer-circle" id="timer-display">02:00</div>
+            <div style="flex: 1;">
+              <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;">مؤقت الترديد الصوتي</div>
+              <div class="timer-controls">
+                <button type="button" class="mini-btn btn-emerald" id="timer-start-btn">بدء المؤقت</button>
+                <button type="button" class="mini-btn btn-outline" id="timer-reset-btn">إعادة</button>
+                <button type="button" class="mini-btn btn-outline" id="task2-done-btn">تمت المهمة ✓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: PODCAST & YOUTH SONGS -->
+        <div class="bento-card card-media">
+          <div>
+            <div class="card-header">
+              <div class="card-title">🎵 المهمة 3: بودكاست + أغنية شبابية</div>
+              <span class="xp-tag" id="badge-task3">+10 XP</span>
+            </div>
+            <div class="topic-box">
+              <h4 id="podcast-title">🎙️ بودكاست: 6 Minute English</h4>
+              <p style="margin-bottom: 10px;">اسمع حلقة الـ 6 دقايق في المواصلات أو وقت راحتك.</p>
+              <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 10px 0;">
+              <span class="mood-badge mood-romantic" id="song-mood-badge">❤️ مود رومانسي</span>
+              <h4 id="song-title">🎶 أغنية اليوم بالكلمات (Lyrics)</h4>
+            </div>
+          </div>
+
+          <div>
+            <div class="dual-actions">
+              <a id="podcast-link" href="#" target="_blank" rel="noopener" class="action-btn btn-outline">🎙️ اسمع البودكاست</a>
+              <a id="song-link" href="#" target="_blank" rel="noopener" class="action-btn btn-outline">🎶 اسمع الأغنية</a>
+            </div>
+            <button type="button" class="action-btn btn-amber" id="task3-done-btn" style="margin-top: 10px;">
+              ✓ خلصت البودكاست أو الأغنية
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 4: HELLOTALK -->
+        <div class="bento-card card-hellotalk">
+          <div>
+            <div class="card-header">
+              <div class="card-title">💬 المهمة 4: محادثة HelloTalk</div>
+              <span class="xp-tag" id="badge-task4">+25 XP</span>
+            </div>
+            <div class="topic-box">
+              <h4>ادخل روم صوتي واتكلم بالإنجليزي</h4>
+              <p>اكتب هنا جملة أو تعبير جديد لقطته النهاردة عشان يتحفظ في دفترك وتسمعه وقت ما تحب.</p>
+            </div>
+            <textarea id="ht-phrase-input" class="ht-textarea" placeholder="اكتب الجملة الإنجليزي الجديدة هنا... (مثال: It takes time to get used to it)"></textarea>
+          </div>
+
+          <div class="dual-actions">
+            <a href="https://www.hellotalk.com/" target="_blank" rel="noopener" class="action-btn btn-outline">🌐 افتح HelloTalk</a>
+            <button type="button" class="action-btn btn-violet" id="save-phrase-btn">💾 حفظ الجملة (+25 XP)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLETE LESSON & UNLOCK NEXT -->
+      <div class="next-lesson-box hidden" id="next-lesson-banner">
+        <h3 style="font-size: 1.25rem; font-weight: 900; color: #6ee7b7; margin-bottom: 6px;">
+          🎉 عاش يا بطل! خلصت كل مهام الدرس الحالي بنجاح
+        </h3>
+        <p style="color: #cbd5e1; font-size: 0.92rem; margin-bottom: 14px;">
+          جاهز تفتح الدرس اللي بعده وتاخد مكافأة إنهاء الدرس (+25 XP)؟
+        </p>
+        <button type="button" class="start-btn" id="unlock-next-btn" style="max-width: 360px;">
+          🚀 انتقل للدرس التالي الآن
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 2: ROADMAP -->
+    <div id="view-roadmap" class="hidden">
+      <div class="section-panel">
+        <h2 style="font-size: 1.3rem; font-weight: 900; margin-bottom: 6px;">🗺️ خريطة الدروس التسلسلية (<span id="roadmap-lvl-label">A1</span>)</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          الدروس بتتفتح بالترتيب واحد ورا التاني. تقدر تراجع أي درس خلصته قبل كده، أما الدروس الجاية فتتفتح لما تخلص درسك الحالي.
+        </p>
+        <div class="roadmap-grid" id="roadmap-container"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: LEADERBOARD -->
+    <div id="view-leaderboard" class="hidden">
+      <div class="section-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+          <div>
+            <h2 style="font-size: 1.3rem; font-weight: 900;">🏆 لوحة الصدارة والتنافس</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">سجّل نقط صحابك من جروب الواتساب أو شارك إنجازك معاهم بضغطة واحدة.</p>
+          </div>
+          <button type="button" class="mini-btn btn-emerald" id="share-progress-btn">📋 نسخ إنجازي لمشاركته في الجروب</button>
+        </div>
+
+        <div class="lb-add-bar">
+          <input type="text" id="friend-name" class="lb-input" placeholder="اسم صاحبك..." />
+          <input type="number" id="friend-xp" class="lb-input" placeholder="نقاطه (XP)..." />
+          <input type="number" id="friend-streak" class="lb-input" placeholder="أيام الالتزام..." />
+          <button type="button" class="mini-btn btn-violet" id="add-friend-btn">+ إضافة / تحديث متسابق</button>
+        </div>
+
+        <div class="lb-list" id="leaderboard-list"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: NOTEBOOK -->
+    <div id="view-notebook" class="hidden">
+      <div class="section-panel">
+        <h2 style="font-size: 1.3rem; font-weight: 900; margin-bottom: 6px;">📓 دفتر جمل HelloTalk الناطق</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+          كل جملة بتكتبها في المهمة الرابعة بتتحفظ هنا، وتقدر تضغط على زر السماعة عشان تسمع نطقها الصح بالإنجليزي.
+        </p>
+        <div id="notebook-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Curriculum Data: Fixed Instructor per Level for Listening & Shadowing + Varied Podcasts & Youth Songs
+    const CURRICULUM = {
+      A1: {
+        listeningInstructor: "Listening Time (Conner) — كورس A1 الكامل",
+        shadowingInstructor: "American Accent (English Shadowing)",
+        lessons: [
+          {
+            listenTitle: "A1 English Listening Practice - Language Learning",
+            listenQuery: "Listening Time A1 English Listening Practice Language Learning",
+            shadowTitle: "American Accent English Shadowing - Day 1 Daily Conversation",
+            shadowQuery: "American Accent English Shadowing Practice Day 1",
+            podcastTitle: "6 Minute English - Why do we laugh?",
+            podcastQuery: "BBC 6 Minute English Why do we laugh",
+            songTitle: "Ed Sheeran - Perfect (Lyrics)",
+            songMood: "❤️ مود رومانسي",
+            moodClass: "mood-romantic",
+            songQuery: "Ed Sheeran Perfect Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Morning Routine",
+            listenQuery: "Listening Time A1 English Listening Practice Morning Routine",
+            shadowTitle: "American Accent English Shadowing - Day 2 Everyday Phrases",
+            shadowQuery: "American Accent English Shadowing Practice Day 2",
+            podcastTitle: "6 Minute English - How much sleep do we need?",
+            podcastQuery: "BBC 6 Minute English How much sleep do we need",
+            songTitle: "Lewis Capaldi - Someone You Loved (Lyrics)",
+            songMood: "🌧️ مود حزين وهادي",
+            moodClass: "mood-sad",
+            songQuery: "Lewis Capaldi Someone You Loved Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Travel",
+            listenQuery: "Listening Time A1 English Listening Practice Travel",
+            shadowTitle: "American Accent English Shadowing - Day 3 Speaking Naturally",
+            shadowQuery: "American Accent English Shadowing Practice Day 3",
+            podcastTitle: "6 Minute English - Is coffee good for you?",
+            podcastQuery: "BBC 6 Minute English Is coffee good for you",
+            songTitle: "The Weeknd - Starboy (Lyrics)",
+            songMood: "⚡ مود حماسي",
+            moodClass: "mood-hype",
+            songQuery: "The Weeknd Starboy Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Food",
+            listenQuery: "Listening Time A1 English Listening Practice Food",
+            shadowTitle: "American Accent English Shadowing - Day 4 Connected Speech",
+            shadowQuery: "American Accent English Shadowing Practice Day 4",
+            podcastTitle: "6 Minute English - The power of music",
+            podcastQuery: "BBC 6 Minute English The power of music",
+            songTitle: "Stephen Sanchez - Until I Found You (Lyrics)",
+            songMood: "❤️ مود رومانسي",
+            moodClass: "mood-romantic",
+            songQuery: "Stephen Sanchez Until I Found You Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Shopping",
+            listenQuery: "Listening Time A1 English Listening Practice Shopping",
+            shadowTitle: "American Accent English Shadowing - Day 5 Real Speed",
+            shadowQuery: "American Accent English Shadowing Practice Day 5",
+            podcastTitle: "6 Minute English - Why do we procrastinate?",
+            podcastQuery: "BBC 6 Minute English Why do we procrastinate",
+            songTitle: "Passenger - Let Her Go (Lyrics)",
+            songMood: "🌧️ مود حزين وهادي",
+            moodClass: "mood-sad",
+            songQuery: "Passenger Let Her Go Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Exercise",
+            listenQuery: "Listening Time A1 English Listening Practice Exercise",
+            shadowTitle: "American Accent English Shadowing - Day 6 Fluency Flow",
+            shadowQuery: "American Accent English Shadowing Practice Day 6",
+            podcastTitle: "6 Minute English - Can money buy happiness?",
+            podcastQuery: "BBC 6 Minute English Can money buy happiness",
+            songTitle: "OneRepublic - Counting Stars (Lyrics)",
+            songMood: "⚡ مود حماسي",
+            moodClass: "mood-hype",
+            songQuery: "OneRepublic Counting Stars Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Hobbies",
+            listenQuery: "Listening Time A1 English Listening Practice Hobbies",
+            shadowTitle: "American Accent English Shadowing - Day 7 Intonation",
+            shadowQuery: "American Accent English Shadowing Practice Day 7",
+            podcastTitle: "6 Minute English - How to build good habits",
+            podcastQuery: "BBC 6 Minute English How to build good habits",
+            songTitle: "Ruth B. - Dandelions (Lyrics)",
+            songMood: "❤️ مود رومانسي",
+            moodClass: "mood-romantic",
+            songQuery: "Ruth B Dandelions Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - The Weather",
+            listenQuery: "Listening Time A1 English Listening Practice The Weather",
+            shadowTitle: "American Accent English Shadowing - Day 8 Clear Pronunciation",
+            shadowQuery: "American Accent English Shadowing Practice Day 8",
+            podcastTitle: "6 Minute English - The future of work",
+            podcastQuery: "BBC 6 Minute English The future of work",
+            songTitle: "Billie Eilish & Khalid - lovely (Lyrics)",
+            songMood: "🌧️ مود حزين وهادي",
+            moodClass: "mood-sad",
+            songQuery: "Billie Eilish Khalid lovely Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Friends",
+            listenQuery: "Listening Time A1 English Listening Practice Friends",
+            shadowTitle: "American Accent English Shadowing - Day 9 Linking Words",
+            shadowQuery: "American Accent English Shadowing Practice Day 9",
+            podcastTitle: "6 Minute English - Why is walking so good for us?",
+            podcastQuery: "BBC 6 Minute English Why is walking so good for us",
+            songTitle: "Imagine Dragons - Believer (Lyrics)",
+            songMood: "⚡ مود حماسي",
+            moodClass: "mood-hype",
+            songQuery: "Imagine Dragons Believer Lyrics"
+          },
+          {
+            listenTitle: "A1 English Listening Practice - Social Media",
+            listenQuery: "Listening Time A1 English Listening Practice Social Media",
+            shadowTitle: "American Accent English Shadowing - Day 10 Mastery Review",
+            shadowQuery: "American Accent English Shadowing Practice Day 10",
+            podcastTitle: "6 Minute English - Digital detox",
+            podcastQuery: "BBC 6 Minute English Digital detox",
+            songTitle: "John Legend - All of Me (Lyrics)",
+            songMood: "❤️ مود رومانسي",
+            moodClass: "mood-romantic",
+            songQuery: "John Legend All of Me Lyrics"
+          }
+        ]
+      },
+      A2: {
+        listeningInstructor: "Listening Time (Conner) — كورس A2 الكامل",
+        shadowingInstructor: "English Fluency Journey — Shadowing",
+        lessons: [
+          {
+            listenTitle: "A2 English Listening Practice - Daily Life",
+            listenQuery: "Listening Time A2 English Listening Practice Daily Life",
+            shadowTitle: "English Fluency Journey - Shadowing Lesson 1",
+            shadowQuery: "English Fluency Journey Shadowing Lesson 1",
+            podcastTitle: "6 Minute English - Learning new languages",
+            podcastQuery: "BBC 6 Minute English Learning new languages",
+            songTitle: "Coldplay - Yellow (Lyrics)",
+            songMood: "❤️ مود رومانسي",
+            moodClass: "mood-romantic",
+            songQuery: "Coldplay Yellow Lyrics"
+          },
+          {
+            listenTitle: "A2 English Listening Practice - Vacations",
+            listenQuery: "Listening Time A2 English Listening Practice Vacations",
+            shadowTitle: "English Fluency Journey - Shadowing Lesson 2",
+            shadowQuery: "English Fluency Journey Shadowing Lesson 2",
+            podcastTitle: "6 Minute English - Street food around the world",
+            podcastQuery: "BBC 6 Minute English Street food",
+            songTitle: "Adele - Someone Like You (Lyrics)",
+            songMood: "🌧️ مود حزين وهادي",
+            moodClass: "mood-sad",
+            songQuery: "Adele Someone Like You Lyrics"
+          },
+          {
+            listenTitle: "A2 English Listening Practice - Technology",
+            listenQuery: "Listening Time A2 English Listening Practice Technology",
+            shadowTitle: "English Fluency Journey - Shadowing Lesson 3",
+            shadowQuery: "English Fluency Journey Shadowing Lesson 3",
+            podcastTitle: "6 Minute English - Artificial intelligence",
+            podcastQuery: "BBC 6 Minute English Artificial intelligence",
+            songTitle: "The Weeknd - Blinding Lights (Lyrics)",
+            songMood: "⚡ مود حماسي",
+            moodClass: "mood-hype",
+            songQuery: "The Weeknd Blinding Lights Lyrics"
+          }
+        ]
+      },
+      B1: {
+        listeningInstructor: "Listening Time (Conner) — كورس B1 الكامل",
+        shadowingInstructor: "Speak English With Vanessa — Shadowing",
+        lessons: [
+          {
+            listenTitle: "B1 English Listening Practice - Culture",
+            listenQuery: "Listening Time B1 English Listening Practice Culture",
+            shadowTitle: "Speak English With Vanessa - Shadowing Practice 1",
+            shadowQuery: "Speak English With Vanessa Shadowing Practice 1",
+            podcastTitle: "6 Minute English - How to stay motivated",
+            podcastQuery: "BBC 6 Minute English How to stay motivated",
+            songTitle: "Bruno Mars - Just The Way You Are (Lyrics)",
+            songMood: "❤️ مود رومانسي",
+            moodClass: "mood-romantic",
+            songQuery: "Bruno Mars Just The Way You Are Lyrics"
+          },
+          {
+            listenTitle: "B1 English Listening Practice - Career & Goals",
+            listenQuery: "Listening Time B1 English Listening Practice Career",
+            shadowTitle: "Speak English With Vanessa - Shadowing Practice 2",
+            shadowQuery: "Speak English With Vanessa Shadowing Practice 2",
+            podcastTitle: "6 Minute English - Working from home",
+            podcastQuery: "BBC 6 Minute English Working from home",
+            songTitle: "Coldplay - Fix You (Lyrics)",
+            songMood: "🌧️ مود حزين وهادي",
+            moodClass: "mood-sad",
+            songQuery: "Coldplay Fix You Lyrics"
+          }
+        ]
+      },
+      B2: {
+        listeningInstructor: "Listening Time (Conner) — كورس B2 المتقدم",
+        shadowingInstructor: "Rachel's English — American Shadowing",
+        lessons: [
+          {
+            listenTitle: "B2 English Listening Practice - Psychology & Mind",
+            listenQuery: "Listening Time B2 English Listening Practice Psychology",
+            shadowTitle: "Rachel's English - Ben Franklin Exercise 1",
+            shadowQuery: "Rachels English Ben Franklin Exercise Shadowing",
+            podcastTitle: "6 Minute English - The science of memory",
+            podcastQuery: "BBC 6 Minute English The science of memory",
+            songTitle: "Arctic Monkeys - I Wanna Be Yours (Lyrics)",
+            songMood: "❤️ مود رومانسي",
+            moodClass: "mood-romantic",
+            songQuery: "Arctic Monkeys I Wanna Be Yours Lyrics"
+          }
+        ]
+      },
+      C1: {
+        listeningInstructor: "TED-Ed & Advanced Discussions (ثابت)",
+        shadowingInstructor: "English Speeches — C1 Shadowing",
+        lessons: [
+          {
+            listenTitle: "C1 Advanced Listening - How to master anything",
+            listenQuery: "TED Ed How to master anything",
+            shadowTitle: "English Speeches - C1 Shadowing Fluency 1",
+            shadowQuery: "English Speeches with subtitles motivational",
+            podcastTitle: "All Ears English - Advanced Native Expressions",
+            podcastQuery: "All Ears English podcast advanced expressions",
+            songTitle: "Hozier - Take Me To Church (Lyrics)",
+            songMood: "🌧️ مود حزين وهادي",
+            moodClass: "mood-sad",
+            songQuery: "Hozier Take Me To Church Lyrics"
+          },
+          {
+            listenTitle: "C1 Advanced Listening - The psychology of self-motivation",
+            listenQuery: "TEDx The psychology of self motivation",
+            shadowTitle: "English Speeches - C1 Shadowing Fluency 2",
+            shadowQuery: "English Speeches Steve Jobs Stanford speech subtitles",
+            podcastTitle: "6 Minute English - Overthinking & Focus",
+            podcastQuery: "BBC 6 Minute English Overthinking",
+            songTitle: "Eminem - Lose Yourself (Lyrics)",
+            songMood: "⚡ مود حماسي",
+            moodClass: "mood-hype",
+            songQuery: "Eminem Lose Yourself Lyrics"
+          }
+        ]
+      },
+      C2: {
+        listeningInstructor: "Lex Fridman / Deep English Debates (ثابت)",
+        shadowingInstructor: "Accent's Way English with Hadar — Mastery",
+        lessons: [
+          {
+            listenTitle: "C2 Mastery Listening - Deep Philosophy & Science",
+            listenQuery: "TED Talks best of all time English subtitles",
+            shadowTitle: "Hadar Shemesh - Advanced Connected Speech Shadowing",
+            shadowQuery: "Accents Way English with Hadar shadowing",
+            podcastTitle: "BBC Global News Podcast - Deep Analysis",
+            podcastQuery: "BBC Global News Podcast English",
+            songTitle: "Queen - Bohemian Rhapsody (Lyrics)",
+            songMood: "⚡ مود حماسي",
+            moodClass: "mood-hype",
+            songQuery: "Queen Bohemian Rhapsody Lyrics"
+          }
+        ]
+      }
+    };
+
+    // App State
+    const STORAGE_KEY = "eng_quest_state_v5";
+    let state = {
+      name: "",
+      avatar: "🎧",
+      level: "A1",
+      xp: 0,
+      streak: 0,
+      lessonIndex: 0,
+      tasks: {
+        round1: false,
+        round2: false,
+        round3: false,
+        task2: false,
+        task3: false,
+        task4: false
+      },
+      phrases: [],
+      friends: []
+    };
+
+    let timerSeconds = 120;
+    let timerInterval = null;
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = { ...state, ...JSON.parse(saved) };
+        } catch (e) {}
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function ytSearchUrl(query) {
+      return "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
+    }
+
+    // Welcome Screen Interactions
+    let selectedAvatar = "🎧";
+    let selectedLevel = "A1";
+
+    document.querySelectorAll(".avatar-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".avatar-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedAvatar = btn.dataset.avatar;
+      });
+    });
+
+    document.querySelectorAll(".level-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedLevel = btn.dataset.level;
+      });
+    });
+
+    document.getElementById("start-quest-btn").addEventListener("click", () => {
+      const rawName = document.getElementById("player-name-input").value.trim();
+      if (!rawName) {
+        showToast("⚠️ من فضلك اكتب اسمك الأول عشان تبدأ!");
+        document.getElementById("player-name-input").focus();
+        return;
+      }
+      state.name = rawName;
+      state.avatar = selectedAvatar;
+      if (state.level !== selectedLevel) {
+        state.level = selectedLevel;
+        state.lessonIndex = 0;
+        resetLessonTasks();
+      }
+      saveState();
+      enterApp();
+    });
+
+    function resetLessonTasks() {
+      state.tasks = {
+        round1: false,
+        round2: false,
+        round3: false,
+        task2: false,
+        task3: false,
+        task4: false
+      };
+    }
+
+    function enterApp() {
+      document.getElementById("welcome-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      renderAll();
+    }
+
+    // Switch Level / Profile
+    document.getElementById("switch-level-btn").addEventListener("click", () => {
+      document.getElementById("player-name-input").value = state.name;
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("welcome-screen").classList.remove("hidden");
+    });
+
+    // Navigation Tabs
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const view = tab.dataset.view;
+        ["quests", "roadmap", "leaderboard", "notebook"].forEach(v => {
+          document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+        });
+        if (view === "roadmap") renderRoadmap();
+        if (view === "leaderboard") renderLeaderboard();
+        if (view === "notebook") renderNotebook();
+      });
+    });
+
+    function getCurrentLesson() {
+      const levelData = CURRICULUM[state.level] || CURRICULUM.A1;
+      const idx = state.lessonIndex % levelData.lessons.length;
+      return {
+        levelData,
+        lesson: levelData.lessons[idx],
+        number: state.lessonIndex + 1
+      };
+    }
+
+    function renderAll() {
+      const { levelData, lesson, number } = getCurrentLesson();
+
+      // Header
+      document.getElementById("header-player-info").textContent = `${state.avatar} ${state.name}`;
+      document.getElementById("stat-streak").textContent = state.streak;
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-level").textContent = state.level;
+
+      // Lesson Header
+      document.getElementById("lesson-heading").textContent = `الدرس #${number} — المستوى ${state.level}`;
+
+      // Card 1: Listening
+      document.getElementById("listening-channel-tag").textContent = `📺 قناة ثابتة: ${levelData.listeningInstructor}`;
+      document.getElementById("listening-title").textContent = lesson.listenTitle;
+      document.getElementById("listening-link").href = ytSearchUrl(lesson.listenQuery);
+
+      document.querySelectorAll(".round-btn").forEach(btn => {
+        const r = btn.dataset.round;
+        btn.classList.toggle("completed", !!state.tasks["round" + r]);
+      });
+
+      const task1Done = state.tasks.round1 && state.tasks.round2 && state.tasks.round3;
+      const b1 = document.getElementById("badge-task1");
+      b1.textContent = task1Done ? "مكتمل ✓ (+15 XP)" : "+15 XP";
+      b1.classList.toggle("done", task1Done);
+
+      // Card 2: Shadowing
+      document.getElementById("shadowing-channel-tag").textContent = `🎙️ مدرب ثابت: ${levelData.shadowingInstructor}`;
+      document.getElementById("shadowing-title").textContent = lesson.shadowTitle;
+      document.getElementById("shadowing-link").href = ytSearchUrl(lesson.shadowQuery);
+
+      const b2 = document.getElementById("badge-task2");
+      b2.textContent = state.tasks.task2 ? "مكتمل ✓ (+15 XP)" : "+15 XP";
+      b2.classList.toggle("done", state.tasks.task2);
+
+      // Card 3: Podcast & Song
+      document.getElementById("podcast-title").textContent = `🎙️ ${lesson.podcastTitle}`;
+      document.getElementById("podcast-link").href = ytSearchUrl(lesson.podcastQuery);
+      const moodBadge = document.getElementById("song-mood-badge");
+      moodBadge.textContent = lesson.songMood;
+      moodBadge.className = "mood-badge " + (lesson.moodClass || "mood-romantic");
+      document.getElementById("song-title").textContent = `🎶 ${lesson.songTitle}`;
+      document.getElementById("song-link").href = ytSearchUrl(lesson.songQuery);
+
+      const b3 = document.getElementById("badge-task3");
+      b3.textContent = state.tasks.task3 ? "مكتمل ✓ (+10 XP)" : "+10 XP";
+      b3.classList.toggle("done", state.tasks.task3);
+
+      // Card 4: HelloTalk
+      const b4 = document.getElementById("badge-task4");
+      b4.textContent = state.tasks.task4 ? "مكتمل ✓ (+25 XP)" : "+25 XP";
+      b4.classList.toggle("done", state.tasks.task4);
+
+      // Progress Bar
+      let completedCount = 0;
+      if (task1Done) completedCount++;
+      if (state.tasks.task2) completedCount++;
+      if (state.tasks.task3) completedCount++;
+      if (state.tasks.task4) completedCount++;
+
+      document.getElementById("tasks-counter").textContent = `${completedCount} / 4 مهام`;
+      document.getElementById("tasks-progress-fill").style.width = `${(completedCount / 4) * 100}%`;
+
+      // Show Next Lesson Banner if all 4 tasks completed
+      document.getElementById("next-lesson-banner").classList.toggle("hidden", completedCount < 4);
+    }
+
+    // Task 1 Rounds
+    document.querySelectorAll(".round-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = "round" + btn.dataset.round;
+        const wasAllDone = state.tasks.round1 && state.tasks.round2 && state.tasks.round3;
+        state.tasks[key] = !state.tasks[key];
+        const isAllDone = state.tasks.round1 && state.tasks.round2 && state.tasks.round3;
+
+        if (!wasAllDone && isAllDone) {
+          state.xp += 15;
+          showToast("🎧 ممتاز! خلصت الـ 3 جولات استماع (+15 XP)");
+        } else if (wasAllDone && !isAllDone) {
+          state.xp = Math.max(0, state.xp - 15);
+        }
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Task 2 Timer & Complete
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }
+
+    document.getElementById("timer-start-btn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("timer-start-btn").textContent = "استكمال";
+        return;
+      }
+      document.getElementById("timer-start-btn").textContent = "إيقاف مؤقت";
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          completeTask2();
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timer-reset-btn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 120;
+      updateTimerDisplay();
+      document.getElementById("timer-start-btn").textContent = "بدء المؤقت";
+    });
+
+    function completeTask2() {
+      if (!state.tasks.task2) {
+        state.tasks.task2 = true;
+        state.xp += 15;
+        showToast("🗣️ عاش! خلصت تدريب الشادوينج (+15 XP)");
+        saveState();
+        renderAll();
+      }
+    }
+
+    document.getElementById("task2-done-btn").addEventListener("click", completeTask2);
+
+    // Task 3 Complete
+    document.getElementById("task3-done-btn").addEventListener("click", () => {
+      if (!state.tasks.task3) {
+        state.tasks.task3 = true;
+        state.xp += 10;
+        showToast("🎵 تم تسجيل البودكاست / الأغنية (+10 XP)");
+        saveState();
+        renderAll();
+      }
+    });
+
+    // Task 4 Save Phrase
+    document.getElementById("save-phrase-btn").addEventListener("click", () => {
+      const input = document.getElementById("ht-phrase-input");
+      const text = input.value.trim();
+      if (!text) {
+        showToast("⚠️ اكتب الجملة اللي اتعلمتها الأول!");
+        input.focus();
+        return;
+      }
+      state.phrases.unshift({
+        text,
+        lesson: state.lessonIndex + 1,
+        level: state.level,
+        date: new Date().toLocaleDateString("ar-EG")
+      });
+      input.value = "";
+      if (!state.tasks.task4) {
+        state.tasks.task4 = true;
+        state.xp += 25;
+        showToast("💬 اتحفظت الجملة في دفترك (+25 XP)");
+      } else {
+        showToast("💾 تم إضافة جملة إضافية لدفترك!");
+      }
+      saveState();
+      renderAll();
+    });
+
+    // Unlock Next Lesson
+    document.getElementById("unlock-next-btn").addEventListener("click", () => {
+      state.lessonIndex += 1;
+      state.streak += 1;
+      state.xp += 25;
+      resetLessonTasks();
+      timerSeconds = 120;
+      updateTimerDisplay();
+      saveState();
+      renderAll();
+      showToast(`🚀 مبروك! فتحت الدرس #${state.lessonIndex + 1} (+25 XP)`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Render Roadmap
+    function renderRoadmap() {
+      const levelData = CURRICULUM[state.level] || CURRICULUM.A1;
+      document.getElementById("roadmap-lvl-label").textContent = state.level;
+      const container = document.getElementById("roadmap-container");
+      container.innerHTML = "";
+
+      levelData.lessons.forEach((les, idx) => {
+        const isDone = idx < state.lessonIndex;
+        const isCurrent = idx === state.lessonIndex;
+        const div = document.createElement("div");
+        div.className = "lesson-node " + (isDone ? "done" : isCurrent ? "current" : "locked");
+
+        const statusText = isDone ? "✅ مكتمل" : isCurrent ? "🔥 درسك الحالي" : "🔒 مقفل";
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.85rem; margin-bottom:8px;">
+            <span>الدرس #${idx + 1}</span>
+            <span>${statusText}</span>
+          </div>
+          <div style="font-size:0.92rem; font-weight:700; margin-bottom:6px; color:#f1f5f9;">${les.listenTitle}</div>
+          <div style="font-size:0.8rem; color:var(--text-secondary);">${les.songTitle}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Render Leaderboard
+    function renderLeaderboard() {
+      const list = document.getElementById("leaderboard-list");
+      const allPlayers = [
+        { name: state.name, avatar: state.avatar, xp: state.xp, streak: state.streak, level: state.level, isMe: true },
+        ...state.friends.map(f => ({ ...f, avatar: "🏅", level: state.level, isMe: false }))
+      ].sort((a, b) => b.xp - a.xp);
+
+      list.innerHTML = allPlayers.map((p, i) => {
+        const rankBadge = i === 0 ? "🥇 #1" : i === 1 ? "🥈 #2" : i === 2 ? "🥉 #3" : `#${i + 1}`;
+        return `
+          <div class="lb-row ${p.isMe ? "me" : ""}">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span style="font-weight:900; font-size:1.05rem; min-width:45px;">${rankBadge}</span>
+              <span style="font-size:1.4rem;">${p.avatar}</span>
+              <div>
+                <div style="font-weight:800;">${p.name} ${p.isMe ? "(أنت)" : ""}</div>
+                <div style="font-size:0.8rem; color:var(--text-secondary);">المستوى ${p.level} • التزام ${p.streak} يوم 🔥</div>
+              </div>
+            </div>
+            <div style="font-weight:900; color:#34d399; font-size:1.05rem;">${p.xp} XP</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("add-friend-btn").addEventListener("click", () => {
+      const name = document.getElementById("friend-name").value.trim();
+      const xp = parseInt(document.getElementById("friend-xp").value, 10) || 0;
+      const streak = parseInt(document.getElementById("friend-streak").value, 10) || 0;
+      if (!name) {
+        showToast("⚠️ اكتب اسم صاحبك الأول");
+        return;
+      }
+      const existing = state.friends.find(f => f.name === name);
+      if (existing) {
+        existing.xp = xp;
+        existing.streak = streak;
+      } else {
+        state.friends.push({ name, xp, streak });
+      }
+      document.getElementById("friend-name").value = "";
+      document.getElementById("friend-xp").value = "";
+      document.getElementById("friend-streak").value = "";
+      saveState();
+      renderLeaderboard();
+      showToast("✅ تم تحديث لوحة الصدارة!");
+    });
+
+    document.getElementById("share-progress-btn").addEventListener("click", () => {
+      const msg = `🔥 تحديث تحدي ENG QUEST:\n👤 اللاعب: ${state.name}\n🎯 المستوى: ${state.level} (الدرس #${state.lessonIndex + 1})\n⚡ النقاط: ${state.xp} XP\n🔥 الالتزام: ${state.streak} يوم`;
+      navigator.clipboard.writeText(msg).then(() => {
+        showToast("📋 تم نسخ إنجازك! ابعته في جروب الواتساب دلوقتي");
+      });
+    });
+
+    // Render Notebook with Speech Synthesis
+    function renderNotebook() {
+      const container = document.getElementById("notebook-list");
+      if (!state.phrases.length) {
+        container.innerHTML = `<p style="color:var(--text-secondary);">لسه مفيش جمل محفوظة. اكتب أول جملة في المهمة الرابعة وهتظهر هنا!</p>`;
+        return;
+      }
+      container.innerHTML = state.phrases.map((item, idx) => `
+        <div class="phrase-item">
+          <div>
+            <div style="font-weight:800; font-size:1rem; direction:ltr; text-align:left; color:#f8fafc;">${item.text}</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">الدرس #${item.lesson} (${item.level}) • ${item.date}</div>
+          </div>
+          <button type="button" class="mini-btn btn-emerald" onclick="speakPhrase(${idx})">🔊 اسمع النطق</button>
+        </div>
+      `).join("");
+    }
+
+    window.speakPhrase = function(idx) {
+      const item = state.phrases[idx];
+      if (!item || !("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(item.text);
+      utter.lang = "en-US";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    };
+
+    // Init
+    loadState();
+    if (state.name) {
+      enterApp();
+    }
+  </script>
+</body>
 </html>
